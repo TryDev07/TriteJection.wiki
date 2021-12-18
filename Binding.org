@@ -1,0 +1,86 @@
+You have mutiple ways of binding classes into the _TriteJectionModule_.
+The following binding options are in _TriteJection_:
+1. Automatic bind class
+1. Bind class using your own instance
+1. Multibind class this would mean you could handle something while its binding. For example cache it somewhere else then where the TriteJection it does.
+1. Interface binding to and class that inherts it
+*
+
+In order to use the automatic binder all you need to do in your TriteJectionModule class is:
+```java
+public class ExampleModule extends TriteJectionModule {
+
+    @Override
+    public void bindings() {
+        // This will make an automatic binding into ExampleClass
+        bind(ExampleClass.class).asEagerSingleton();
+    }
+}
+```
+
+In case you have an class you would like to use in the example class we do that as follow:
+```java
+public class ExampleClass {
+
+    public void doSomething() {
+        System.out.println("I just did something");
+    }
+}
+
+public class ExampleClass2 {
+
+    @TriteJect 
+    private ExampleClass exampleClass
+    
+    public void handle() {
+        exampleClass.doSomething();
+    }
+}
+
+// You're module for the above setup would look like:
+public class ExampleModule extends TriteJectionModule {
+
+    @Override
+    public void bindings() {
+        bind(ExampleClass.class).asEagerSingleton();
+        bind(ExampleClass2.class).asEagerSingleton();
+    }
+}
+```
+*
+Binding you're class using you're own interface is done by the TriteNamed annotation:
+```java
+public interface ExampleInterface {
+
+    public void handle() {}
+}
+
+public class ExampleClass implements ExampleInterface {
+    
+    @Override
+    public void handle() {
+        System.out.println("Executing the interface method");
+    }
+}
+
+public class ExampleClass2 {
+
+    @TriteNamed("ExampleClass")
+    private ExampleClass exampleClass
+
+    public void execute() {
+        exampleClass.doSomething();
+    }
+}
+
+// You're module for the above setup would look like:
+public class ExampleModule extends TriteJectionModule {
+
+    @Override
+    public void bindings() {
+        bind(ExampleInterface.class).annotatedWith("ExampleClass").to(ExampleClass.class).asEagerSingleton();
+        bind(ExampleClass2.class).asEagerSingleton();
+    }
+}
+```
+
