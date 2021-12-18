@@ -1,15 +1,21 @@
 Once you have the TriteJection libary into your project you can start by setting it up.
 The first thing what you would need to make is an _TriteJectionModule_ where you're going to add all your bindings.
 
-*
-
 *This is what your module would look like from scratch:*
 ```java
-public class Module extends TriteJectionModule {
+public class ExampleModule extends TriteJectionModule {
 
     @Override
     public void bindings() {
 
     }
 }
+```
+*
+In order to make this module work you would have to create the injector in your initialization of your project
+*This is what your main method would be:*
+```java
+    public static void main(String[] args) {
+        TriteJection.createTriteJection(new ExampleModule());
+    }
 ```
