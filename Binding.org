@@ -48,6 +48,66 @@ public class ExampleModule extends TriteJectionModule {
 }
 ```
 *
+Binding classes to you're own instanc allows you to parse values into the constructor without having to inject them all. In order to do this all we have to do is this:
+```Java
+public class ExampleClass {
+
+    public ExampleClass(String message) {
+        System.out.println(message);
+    }
+}
+
+// You're module for the above setup would look like:
+public class ExampleModule extends TriteJectionModule {
+
+    @Override
+    public void bindings() {
+        bind(ExampleClass.class).toInstance(new ExampleClass("I just did something")).asEagerSingleton();
+    }
+}
+```
+
+*
+The main purpose of multibinding is that it allows you to do something else with the instance while injection. The way we create multibindings and register them looks as followed:
+```java
+public class ExampleMultiBinding implements TriteJectionMultiBinder {
+
+    @Override
+    public Class<?> getMultiBindingClass() {
+        return Cache.class;
+    }
+
+    @Override
+    public void handleMultiBinding(Object triteJectionBindingInstance) {
+        Cache.getBindings().put(triteJectionBindingInstance.getClass(), 99);
+    }
+}
+
+public class Cache {
+
+    private static Map<Class<?>, Integer> bindings = new HashMap<>();
+
+    public static Map<Class<?>, Integer> getBindings() {
+        return bindings;
+    }
+
+}
+
+// You're module for the above setup would look like:
+public class ExampleModule extends TriteJectionModule {
+
+    @Override
+    public void bindings() {
+        bind(MultiBinderInject.class).toMultiBinder(Cache.class).asEagerSingleton();
+    }
+
+    @Override
+    public List<TriteJectionMultiBinder> registerMultiBindings() {
+        return Collections.singletonList(new ExampleMultiBinding());
+    }
+}
+```
+*
 Binding you're class using you're own interface is done by the TriteNamed annotation:
 ```java
 public interface ExampleInterface {
@@ -83,4 +143,3 @@ public class ExampleModule extends TriteJectionModule {
     }
 }
 ```
-
