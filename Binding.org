@@ -32,6 +32,12 @@ public class ExampleClass2 {
     @TriteJect 
     private ExampleClass exampleClass
     
+    // Alternative way:
+    @TriteJect
+    public ExampleClass2(ExampleClass exampleClass){
+        this.exampleClass = exampleClass;
+    }
+
     public void handle() {
         exampleClass.doSomething();
     }
@@ -127,6 +133,12 @@ public class ExampleClass2 {
 
     @TriteNamed("ExampleClass")
     private ExampleClass exampleClass
+
+    // Alternative way:
+    @TriteJect
+    public ExampleClass2(@TriteNamed("ExampleClass") ExampleClass exampleClass){
+        this.exampleClass = exampleClass;
+    }
 
     public void execute() {
         exampleClass.doSomething();
