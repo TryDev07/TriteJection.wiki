@@ -4,7 +4,7 @@ The following binding options are in _TriteJection_:
 1. Bind class using your own instance
 1. Multibind class this would mean you could handle something while its binding. For example cache it somewhere else then where the TriteJection it does.
 1. Interface binding to and class that inherts it
-*
+---
 
 In order to use the automatic binder all you need to do in your TriteJectionModule class is:
 ```java
@@ -43,7 +43,7 @@ public class ExampleClass2 {
     }
 }
 
-// You're module for the above setup would look like:
+// Your module for the above setup would look like:
 public class ExampleModule extends TriteJectionModule {
 
     @Override
@@ -53,8 +53,8 @@ public class ExampleModule extends TriteJectionModule {
     }
 }
 ```
-*
-Binding classes to you're own instanc allows you to parse values into the constructor without having to inject them all. In order to do this all we have to do is this:
+---
+Binding classes to you're own instance allows you to parse values into the constructor without having to inject them all. In order to do this all we have to do is this:
 ```Java
 public class ExampleClass {
 
@@ -63,7 +63,7 @@ public class ExampleClass {
     }
 }
 
-// You're module for the above setup would look like:
+// Your module for the above setup would look like:
 public class ExampleModule extends TriteJectionModule {
 
     @Override
@@ -73,7 +73,7 @@ public class ExampleModule extends TriteJectionModule {
 }
 ```
 
-*
+---
 The main purpose of multibinding is that it allows you to do something else with the instance while injection. The way we create multibindings and register them looks as followed:
 ```java
 public class ExampleMultiBinding implements TriteJectionMultiBinder {
@@ -99,7 +99,7 @@ public class Cache {
 
 }
 
-// You're module for the above setup would look like:
+// Your module for the above setup would look like:
 public class ExampleModule extends TriteJectionModule {
 
     @Override
@@ -113,8 +113,8 @@ public class ExampleModule extends TriteJectionModule {
     }
 }
 ```
-*
-Binding you're class using you're own interface is done by the TriteNamed annotation:
+---
+Binding you're class using your own interface is done by the TriteNamed annotation:
 ```java
 public interface ExampleInterface {
 
@@ -145,7 +145,7 @@ public class ExampleClass2 {
     }
 }
 
-// You're module for the above setup would look like:
+// Your module for the above setup would look like:
 public class ExampleModule extends TriteJectionModule {
 
     @Override
