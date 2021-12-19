@@ -4,17 +4,15 @@ In order to get started you would need to add the libary to your project using *
 
 Maven Dependency:
 ```xml
-	<repositories>
-		<repository>
-		    <id>jitpack.io</id>
-		    <url>https://jitpack.io</url>
-		</repository>
-	</repositories>
+	<repository>
+	    <id>jitpack.io</id>
+	    <url>https://jitpack.io</url>
+	</repository>
 
 	<dependency>
 	    <groupId>com.github.TryDev07</groupId>
 	    <artifactId>TriteJection</artifactId>
-	    <version>v1.1.0</version>
+	    <version>v1.2.0</version>
 	</dependency>
 ```
 
